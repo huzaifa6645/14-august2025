@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patriotic Pakistan - Independence Day</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="style.css" rel="stylesheet" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        } */
+        
+     body{font-family: "Oswald", serif; color:#fff ;  background: linear-gradient(to right, #006600, #00a651, #ffffff);}
+.header{  background-color: #f8f5e1; }
+ .header .navbar-expand-lg .navbar-brand  img{width:150px; }
+ .header .navbar-expand-lg .navbar-brand{ color: #fff; font-size:1.8em;}
+ .header  .navbar-expand-lg .navbar-collapse .nav-link{text-transform:uppercase; font-size:1.4em; color: green; }
+ .header  .navbar-expand-lg .navbar-collapse .nav-link:hover{color: #6a0014;}
+ .header span{padding:0 1em;}
+        
+        .row1{
+            background: linear-gradient(to right, #01411C, #046A38);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .row1 h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .row1 p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .flag-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .flag {
+            width: 300px;
+            height: 180px;
+            background-color: #01411C;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border-radius: 2px;
+        }
+        
+        .moon {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50px;
+            left: 80px;
+        }
+        
+        .star {
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 30px solid white;
+            position: absolute;
+            top: 65px;
+            left: 110px;
+            transform: rotate(18deg);
+        }
+        
+        .strip {
+            width: 300px;
+            height: 60px;
+            background-color: white;
+            position: absolute;
+            top: 60px;
+        }
+        
+        .countdown-container {
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.8);
+
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+        
+        .countdown-title {
+            color: #01411C;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-box {
+            background: linear-gradient(to bottom, #046A38, #01411C);
+            color: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+        }
+        
+        .countdown-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .anthem-container {
+            /* background-color: white; */
+            border-radius: 10px;
+            padding: 2rem;
+           box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .anthem-title {
+            color: #01411C;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .anthem-player {
+            margin: 1rem 0;
+        }
+        
+        .anthem-lyrics {
+            margin-top: 1.5rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+        
+
+      
+        
+        /* .footer {
+            background: linear-gradient(to right, #01411C, #046A38);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        } */
+        .footer{ background-color: #f8f5e1; text-align: center;}
+/* .footer-col h2{font-size:2rem; color: #f8f8f8; text-transform: uppercase;  padding: 100px 0 40px 0;} */
+.footer-col p{font-size:1.2rem; color: #01411C;}
+
+
+
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                padding: 0 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .countdown-box {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .countdown-value {
+                font-size: 1.8rem;
+            }
+        }
+        .flag-container{
+           margin-right: 120px;
+        }
+
+       
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <!-- <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#" style="color: white; font-weight: bold; font-size: 1.3rem;">پاکستان</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="file:///C:/Users/user/Downloads/home/home/index.html">Home</a></li>
+                <li><a href="file:///C:/Users/user/Downloads/home/home/history.html">History</a></li>
+                <li><a href="file:///C:/Users/user/Downloads/home/home/Mark%20e%20Haq.html">mark-e-haq</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav> -->
+
+
+    <div class="container-fluid header">
+<div class="container" style="padding: 0;">
+<nav class="navbar navbar-expand-lg m-0 p-0">
+  <div class="container-fluid">
+  <div class="col-lg-2 col-md-6 col-sm-12 ">
+    <a class="navbar-brand" href="#"><img  src="images/Theme-removebg-preview.png" style="width: 300px; margin: 0px 0 0 -38px;"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+  <div class="col-lg-8 col-md-12 ">
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item" style="margin:0 15px">
+          <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+        </li>
+        
+        <li class="nav-item" style="margin:0 15px">
+          <a class="nav-link" href="./Mark e Haq.html">mark e haq </a>
+        </li>
+        <li class="nav-item" style="margin:0 15px">
+          <a class="nav-link" href="./history.html">History</a>
+        </li>
+        <li class="nav-item" style="margin:0 15px">
+          <a class="nav-link" href="./Gallery.html">gallery</a>
+        </li>
+        <li class="nav-item" style="margin:0 15px">
+          <a class="nav-link" href="./activities.html">activities</a>
+        </li>
+      </ul>
+    </div>
+</div>
+
+ 
+<div class="col-lg-2 col-md-6 col-sm-12 ">
+    <a class="navbar-brand" href="#"><img src="images/img_fff-removebg-preview.png" style="width: 190px;"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</div>
+</nav>
+</div>
+</div>
+    
+    <div class="row1" id="home">
+        <h1 style="font-family: Oswald; font-size: 3.5em; font-weight: bold;">پاکستان <span style="color: yellow;">زندہ باد</span></h1>
+       <p  style="color: black; transition: 0.3s; font-family: Oswald; font-size: 2em; font-weight: bold; text-transform: capitalize;"  onmouseover="this.style.color='green'" onmouseout="this.style.color='yellow'"></p>
+Long Live Pakistan - <span style="color: #fff;" >Celebrating Our Independence</span></p>
+    </div>
+    
+    <div class="container">
+        <div class="flag-container">
+            <img src="images/images  fflag(5).jpeg"  width="633px" height="412px">
+        </div>
+
+        
+                
+          
+           
+
+        
+        <div class="countdown-container" id="events">
+            <h2 class="countdown-title" style="font-family: Oswald; font-size: 3em; font-weight: bold; color: yellow; text-transform: capitalize;">Countdown to<span style="color: #01411C;"> independence Day</span></h2>
+            <div class="countdown" id="countdown">
+                <div class="countdown-box">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="anthem-container" id="history">
+            <h2 class="anthem-title" style="font-family: Oswald; font-size: 3em; font-weight: bold; color: yellow; text-transform: capitalize;">Qaumi Tarana -  <span style="color: #01411C;">National Anthem</span></h2>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/igozswk9nrs?si=nDYkCs9BJBP0msn1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="anthem-lyrics">
+                <p  class=para style="font-family: Oswald; font-size: 3em; font-weight: bold;  text-transform: capitalize;" >پاک سرزمین شاد باد<br>
+                كشورِ حسين شاد باد<br>
+                تُو نشانِ عزمِ عالی شان<br>
+                ارضِ پاکستان<br>
+                مرکزِ یقین شاد باد</p>
+                
+                <p style="font-family: Oswald; font-size: 3em; font-weight: bold; color: yellow; text-transform: capitalize;">پاک سرزمین کا نظام<br>
+                قوتِ اخوتِ عوام<br>
+                قوم، ملک، سلطنت<br>
+                پائندہ تابندہ باد<br>
+                شاد باد منزلِ مراد</p>
+                
+                <p style="font-family: Oswald; font-size: 3em; font-weight: bold;  text-transform: capitalize;">پرچمِ ستاره و ہلال<br>
+                رہبرِ ترقی و کمال<br>
+                ترجمانِ ماضی، شانِ حال<br>
+                جانِ استقبال<br>
+                سایۂ خدائے ذوالجلال</p>
+            </div>
+        </div>
+        
+       
+    </div>
+    
+    <!-- <div class="footer">
+        <p>© 2023 Pakistan Independence Celebration | Made with ❤️ for Pakistan</p>
+    </div> -->
+
+    <div class="container-fluid footer py-5">
+  <div class="container">
+    <div class="row">
+      
+      <div class="col-lg-12 col-sm-12 footer-col">
+       <center> <p>© 2025 Marka-e-Haq I Pakistan Independence Celebration | Made with ❤ for Pakistan Designed by Web-Development Students @ GC University Hyderabad - Benazir Bhutto Shaheed Human Resource Research Development Board (BBSHRRDB)</p></div></center> 
+      </div>
+         
+
+      
+        
+       
+    </div>
+
+  </div>
+</div>
+    
+    <!-- <script>
+        // Countdown to August 14
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            
+            // Set the target date to August 14 of the current year
+            let targetDate = new Date(currentYear, 7, 14); // Month is 0-indexed (7 = August)
+            
+            // If August 14 has already passed this year, set for next year
+            if (now > targetDate) {
+                targetDate = new Date(currentYear + 1, 7, 14);
+            }
+            
+            const diff = targetDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script> -->
+</body>
+</html>
